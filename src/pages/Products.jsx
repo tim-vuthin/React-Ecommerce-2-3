@@ -3,7 +3,7 @@ import React from 'react'
 function Products() {
   return (
     <div>
-      <h1>Hello from productPage</h1>
+      <h1 >Hello from productPage</h1>
     </div>
   )
 }

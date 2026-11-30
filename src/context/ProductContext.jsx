@@ -1,63 +1,219 @@
-import React, { use } from 'react'
-import { API } from '../data/API'
-import { Children } from 'react';
-import { createContext, useContext, useState, useEffect } from 'react'
 
+import React, {
+    createContext,
+    useContext,
+    useState,
+    useEffect
+} from 'react';
+
+
+import { ProductDATA } from '../data/API';
+
+// Create Context
 export const ProductContext = createContext({});
 
-function ProductProvider({children}) {
+// Provider
+function ProductProvider({ children }) {
 
-    // Store product data
     const [products, setProducts] = useState([]);
-    // loading product 
+
     const [loading, setLoading] = useState(false);
-    //that sour fetch product success ot not
+
     const [error, setError] = useState("");
 
     const [cart, setCart] = useState([]);
 
-    const GetProducts = async ()=>{
-            try{
-                setLoading(true);
-                setError(null);
+    // const GetProducts = async () => {
 
-                const respone = await fetch(API);
+    //     try {
+    //         setLoading(true);
+    //         setError("");
 
-                if(!respone.ok){
-                    throw new Error("Fail to get product");
-                }
+    //         const response = await fetch(ProductDATA);
 
-                const data = await respone.json();
+    //         if (!response.ok) {
+    //             throw new Error("Failed to fetch products");
+    //         }
 
-                console.log("Product: ", data);
+    //         const data = await response.json();
 
-                setProducts(data);
-            }catch(error){
-                setError(error.message)
-            }finally{
-                setLoading(false)
+    //         setProducts(data);
+
+    //     } catch (error) {
+
+    //         setError(error.message);
+
+    //     } finally {
+
+    //         setLoading(false);
+
+    //     }
+    // };
+
+    const GetProducts = async () => {
+    try {
+        setLoading(true);
+        setError("");
+
+        // Get products directly from your array
+        setProducts(ProductDATA);
+
+    } catch (error) {
+        setError(error.message);
+
+    } finally {
+        setLoading(false);
+    }
+};
+
+    const addToCart = (product) => {
+
+        if (product.quantity <= 0) return;
+
+        setCart((prevCart) => {
+
+            const existingProduct = prevCart.find(
+                (item) => item.id === product.id
+            );
+
+            if (existingProduct) {
+
+                return prevCart.map((item) =>
+                    item.id === product.id
+                        ? {
+                            ...item,
+                            cartQuantity: Math.min(
+                                item.cartQuantity + 1,
+                                product.quantity
+                            )
+                        }
+                        : item
+                );
             }
-        }
-        const remove = async ()=>{
-            
-        } 
 
-    useEffect(()=>{
-         GetProducts();
+            return [
+                ...prevCart,
+                {
+                    ...product,
+                    cartQuantity: 1
+                }
+            ];
+        });
+    };
+
+    const removeFromCart = (productId) => {
+
+        setCart((prevCart) =>
+            prevCart.filter((item) => item.id !== productId)
+        );
+
+    };
+
+    const increaseQuantity = (productId) => {
+
+        setCart((prevCart) =>
+            prevCart.map((item) =>
+                item.id === productId
+                    ? {
+                        ...item,
+                        cartQuantity: Math.min(
+                            item.cartQuantity + 1,
+                            item.quantity
+                        )
+                    }
+                    : item
+            )
+        );
+
+    };
+
+
+    const decreaseQuantity = (productId) => {
+
+        setCart((prevCart) =>
+            prevCart.map((item) =>
+                item.id === productId
+                    ? {
+                        ...item,
+                        cartQuantity: Math.max(
+                            item.cartQuantity - 1,
+                            1
+                        )
+                    }
+                    : item
+            )
+        );
+
+    };
+
+    const clearCart = () => {
+
+        setCart([]);
+
+    };
+
+
+    const cartTotal = cart.reduce(
+        (total, item) =>
+            total + item.price * item.cartQuantity,
+        0
+    );
+
+   
+
+    const cartCount = cart.reduce(
+        (total, item) =>
+            total + item.cartQuantity,
+        0
+    );
+
+   
+
+    useEffect(() => {
+
+        GetProducts();
+
     }, []);
 
-  return (
-    <ProductContext.Provider
-    value={{
-        products,
-        setProducts,
-        loading,
-        error,
-        GetProducts
-    }}>
-        {children}
-    </ProductContext.Provider>
-  )
+
+    return (
+
+        <ProductContext.Provider
+            value={{
+
+                // Products
+                products,
+                setProducts,
+                loading,
+                error,
+                GetProducts,
+
+                // Cart
+                cart,
+                addToCart,
+                removeFromCart,
+                increaseQuantity,
+                decreaseQuantity,
+                clearCart,
+
+                // Calculations
+                cartTotal,
+                cartCount
+
+            }}
+        >
+
+            {children}
+
+        </ProductContext.Provider>
+
+    );
 }
 
-export default ProductProvider
+export default ProductProvider;
+
+export const useProduct = () => {
+
+    return useContext(ProductContext);
+
+};
