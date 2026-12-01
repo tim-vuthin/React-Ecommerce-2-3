@@ -1,13 +1,21 @@
 
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useProduct } from '../../context/ProductContext';
-
 function ProductCard({ product }) {
 
     const { addToCart } = useProduct();
 
+    const navigate = useNavigate();
+
+    const navigatehandling = () => {
+        navigate(`/product/${product.id}`);
+    }
+
     return (
-        <div className="bg-white rounded-2xl shadow-md hover:shadow-xl transition duration-300 overflow-hidden border border-gray-200">
+        <div
+        onClick={()=>navigatehandling()}
+         className="bg-white rounded-2xl shadow-md hover:shadow-xl transition duration-300 overflow-hidden border border-gray-200">
 
             {/* Product Image */}
             <div className="h-56 bg-gray-100 flex items-center justify-center p-4">

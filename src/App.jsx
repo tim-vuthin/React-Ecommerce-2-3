@@ -4,6 +4,7 @@ import Products from './pages/Products'
 import HomePage from './pages/HomePage'
 import Cart from './pages/Cart'
 import Mainlayout from './components/layout/Mainlayout'
+import ProductDetail from './components/product/ProductDetail'
 
 function App() {
   return (
@@ -17,6 +18,7 @@ function App() {
         {/* Homepage */}
         <Route path='/' element={<HomePage/>}/>
        
+        <Route path='/product/:id' element={<ProductDetail/>}/>
 
       </Route>
 
