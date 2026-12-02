@@ -1,9 +1,23 @@
 import React from 'react'
+import { useProduct } from '../context/ProductContext'
 
 function Cart() {
+
+  const {cart, 
+        removeFromCart,
+        increaseQuantity,
+        decreaseQuantity,
+        clearCart,
+        cartTotal,
+        cartCount} = useProduct();
   return (
     <div>
-      <h1>Hello From CartPage</h1>
+      {(cart === null)?(<p>Cart is empty</p>):
+      (cart.map((item)=>(
+        <div>
+          <h1>{item.name}</h1>
+        </div>
+      )))}
     </div>
   )
 }

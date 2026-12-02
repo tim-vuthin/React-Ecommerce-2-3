@@ -14,7 +14,7 @@ function ProductCard({ product }) {
 
     return (
         <div
-        onClick={()=>navigatehandling()}
+        onClick={navigatehandling()}
          className="bg-white rounded-2xl shadow-md hover:shadow-xl transition duration-300 overflow-hidden border border-gray-200">
 
             {/* Product Image */}

@@ -23,6 +23,9 @@ function ProductProvider({ children }) {
 
     const [cart, setCart] = useState([]);
 
+    const [selectBrand, setSeleectBrand] = useState([]);
+    const [selectCategory, setSelectCategory] = useState([]);
+
     // const GetProducts = async () => {
 
     //     try {
