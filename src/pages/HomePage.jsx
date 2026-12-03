@@ -13,11 +13,12 @@ function HomePage() {
   return (
     <div className="mt-20 mx-auto">
 
-      {/* Hero Section */}
-      <div className="w-7xl rounded-4xl mx-auto p-10 bg-blue-900 h-120 flex">
+      <div className='w-full max-w-7xl m-auto p-5'>
+        {/* Hero Section */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:grid-cols-2 bg-amber-300">
 
         {/* Left Side */}
-        <div className="w-1/2 h-full">
+        <div className=" p-10">
 
           <h1 className="text-5xl font-bold text-red-700">
             TechShop CAMBODIA
@@ -52,7 +53,7 @@ function HomePage() {
         </div>
 
         {/* Right Side */}
-        <div className="w-1/2 h-full flex items-center justify-center">
+        <div className=" flex items-center justify-center">
           <img
             src="/src/assets/img/img-hero.png"
             alt="TechShop Hero"
@@ -62,8 +63,9 @@ function HomePage() {
 
       </div>
 
+      </div>
       {/* Products Section */}
-      <div className="w-7xl mx-auto mt-10">
+      <div className="w-full max-w-7xl mx-auto mt-10 p-2">
 
         <h2 className="text-3xl font-bold mb-5">
           Our Products
