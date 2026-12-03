@@ -26,6 +26,13 @@ function ProductProvider({ children }) {
     const [selectBrand, setSeleectBrand] = useState([]);
     const [selectCategory, setSelectCategory] = useState([]);
 
+    const filterProduct = products.find((product)=>{
+        const BrandMatch = product.brand === "All" || product.brand === selectBrand;
+        const CategoryMatch = product.category === "All" || product.category  === selectCategory;
+
+        return BrandMatch & CategoryMatch;
+    })
+
     // const GetProducts = async () => {
 
     //     try {
