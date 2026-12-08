@@ -23,15 +23,22 @@ function ProductProvider({ children }) {
 
     const [cart, setCart] = useState([]);
 
-    const [selectBrand, setSeleectBrand] = useState([]);
-    const [selectCategory, setSelectCategory] = useState([]);
+   const [selectBrand, setSelectBrand] = useState("All");
+   const [selectCategory, setSelectCategory] = useState("All");
 
-    const filterProduct = products.find((product)=>{
-        const BrandMatch = product.brand === "All" || product.brand === selectBrand;
-        const CategoryMatch = product.category === "All" || product.category  === selectCategory;
+    const filterProduct = products.filter((product) => {
 
-        return BrandMatch & CategoryMatch;
-    })
+    const BrandMatch =
+        selectBrand === "All" ||
+        product.brand === selectBrand;
+
+    const CategoryMatch =
+        selectCategory === "All" ||
+        product.category === selectCategory;
+
+    return BrandMatch && CategoryMatch;
+
+});
 
     // const GetProducts = async () => {
 
@@ -178,7 +185,6 @@ function ProductProvider({ children }) {
     );
 
    
-
     useEffect(() => {
 
         GetProducts();
@@ -208,7 +214,14 @@ function ProductProvider({ children }) {
 
                 // Calculations
                 cartTotal,
-                cartCount
+                cartCount,
+
+                // filter
+                selectBrand,
+                setSelectBrand,
+                selectCategory,
+                setSelectCategory,
+                filterProduct,
 
             }}
         >

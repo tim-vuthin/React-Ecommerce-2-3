@@ -115,7 +115,7 @@ function Navbar() {
                     </li>
 
                     <li>
-                        <Link className="text-xl font-medium hover:text-blue-600" to="/products">
+                        <Link className="text-xl font-medium hover:text-blue-600" to="/shop">
                             Shop
                         </Link>
                     </li>
